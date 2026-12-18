@@ -1,0 +1,6 @@
+{
+    "invalidLogin": {
+        "email": "invaliduser@example.com",
+        "password": "WrongPassword123"
+    }
+}

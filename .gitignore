@@ -1,0 +1,18 @@
+
+# Dependencies
+node_modules/
+
+# Playwright reports and results
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local trace files
+test1-trace.zip

@@ -1,0 +1,32 @@
+
+{
+  "name": "playwright-automation-framework",
+  "version": "1.0.0",
+  "description": "E-commerce end-to-end UI and API automation framework using Playwright, JavaScript, Page Object Model and Fixtures.",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test tests/project",
+    "test:api": "playwright test tests/api",
+    "test:all": "playwright test tests/project tests/api",
+    "test:chromium": "playwright test tests/project tests/api --project=chromium",
+    "test:firefox": "playwright test tests/project tests/api --project=firefox",
+    "test:webkit": "playwright test tests/project tests/api --project=webkit",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "javascript",
+    "automation-testing",
+    "api-testing",
+    "e2e-testing",
+    "page-object-model"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}

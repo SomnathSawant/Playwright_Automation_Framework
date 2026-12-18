@@ -1,0 +1,21 @@
+
+{
+    "validContact": {
+        "name": "Test User",
+        "email": "testuser@example.com",
+        "subject": "Automation Testing",
+        "message": "Testing Contact Us form using Playwright POM framework."
+    },
+    "pomContact": {
+        "name": "Test User",
+        "email": "testuser@example.com",
+        "subject": "POM Testing",
+        "message": "Validating successful form submission."
+    },
+    "homeNavigation": {
+        "name": "Test User",
+        "email": "testuser@example.com",
+        "subject": "Home Navigation",
+        "message": "Testing Home button navigation."
+    }
+}
