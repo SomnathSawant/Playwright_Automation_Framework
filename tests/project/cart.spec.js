@@ -3,12 +3,17 @@ const { test, expect } = require('../../fixtures/testFixtures');
 
 test.describe('Shopping Cart Module - POM with Fixtures', () => {
 
-    test.beforeEach(async ({ homePage, page }) => {
+    test.beforeEach(async ({ homePage, page, productsPage }) => {
 
         await homePage.navigateToHomePage();
 
         await page.goto('https://automationexercise.com/products', {
             waitUntil: 'domcontentloaded'
+        });
+
+        await productsPage.productsList.waitFor({
+            state: 'visible',
+            timeout: 60000
         });
 
     });
@@ -20,8 +25,7 @@ test.describe('Shopping Cart Module - POM with Fixtures', () => {
 
         await expect(page).toHaveURL(/view_cart/);
 
-        await expect(cartPage.cartTable).toBeVisible();
-
+        await expect(page.getByText('Cart is empty!')).toBeVisible();
     });
 
     // TC_02: Verify added product in Cart
