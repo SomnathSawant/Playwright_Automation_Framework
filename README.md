@@ -1,207 +1,318 @@
-
 # Playwright Automation Framework
 
-## Project Overview
+## 1. Project Overview
 
-A web application automation testing framework developed using Playwright with JavaScript. This project automates end-to-end UI and API test scenarios for an e-commerce application.
+This project is an end-to-end test automation framework developed using **Playwright with JavaScript**. It automates the testing of an e-commerce web application, [Automation Exercise](https://automationexercise.com/).
 
-**Application Under Test:** https://automationexercise.com/
+The framework follows the **Page Object Model (POM)** design pattern to maintain reusable, readable, and structured automation code.
 
-## Tech Stack
+It covers functional UI testing and API testing, including login, registration, product search, cart management, checkout, payment, contact forms, and subscription functionality.
 
-- Playwright Test
+The project also integrates GitHub Actions for Continuous Integration (CI), allowing automated test execution whenever code is pushed to the repository.
+
+## 2. Technologies Used
+
+- Playwright
 - JavaScript
 - Node.js
-- Visual Studio Code
 - Page Object Model (POM)
-- Custom Fixtures
-- JSON Test Data
+- Playwright Fixtures
 - API Testing
 - Git and GitHub
 - GitHub Actions
+- HTML Test Reporting
 
-## Framework Features
+## 3. Project Features
 
-- End-to-end UI automation
-- REST API testing
-- Page Object Model architecture
-- Reusable page classes
-- Custom Playwright fixtures
-- Data-driven testing using JSON
-- Environment variables for credentials
-- Cross-browser testing
-- HTML test reporting
-- Trace collection on test retry
-- GitHub Actions CI workflow
+- UI automation for major e-commerce functionalities.
+- API testing for product, brand, and login endpoints.
+- Reusable Page Object Model classes.
+- Custom fixtures for reusable test setup.
+- Assertions to validate expected application behaviour.
+- Positive and negative test scenarios.
+- Environment variables for handling login credentials.
+- Chromium, Firefox, and WebKit browser configurations for local execution.
+- HTML reports for test execution results.
+- GitHub Actions integration for CI execution.
 
-## Test Coverage
-
-### UI Testing
-
-- Login and Registration
-- Products and Product Search
-- Product Details
-- Shopping Cart
-- Checkout and Payment
-- Contact Us
-- Subscription
-- Custom Fixture Validation
-
-### API Testing
-
-- GET Products API
-- Product Response Validation
-- Product Data Structure
-- Search Products API
-- GET Brands API
-- Invalid and Missing Parameters
-- Unsupported HTTP Methods
-- Login API Validation
-
-## Cross-Browser Testing
-
-The framework is configured to execute tests on:
-
-- Chromium
-- Firefox
-- WebKit
-
-## Project Structure
+## 4. Project Structure
 
 ```text
 Playwright_Automation/
+│
 ├── .github/
 │   └── workflows/
 │       └── playwright.yml
+│
 ├── fixtures/
 │   └── testFixtures.js
+│
 ├── pages/
-│   ├── CartPage.js
-│   ├── CheckoutPage.js
-│   ├── ContactUsPage.js
-│   ├── HomePage.js
 │   ├── LoginPage.js
-│   ├── ProductDetailsPage.js
 │   ├── ProductsPage.js
-│   └── SubscriptionPage.js
-├── test-data/
-│   ├── contactData.json
-│   ├── loginData.json
-│   └── paymentData.json
+│   ├── CartPage.js
+│   └── Other Page Object Classes
+│
 ├── tests/
 │   ├── api/
-│   │   └── products_api.spec.js
 │   └── project/
-│       ├── cart.spec.js
-│       ├── checkout.spec.js
-│       ├── contact_us.spec.js
-│       ├── fixture.spec.js
-│       ├── login.spec.js
-│       ├── product.spec.js
-│       ├── product_details_cart.spec.js
-│       └── subscription.spec.js
-├── .gitignore
+│
+├── test-data/
+│
+├── playwright.config.js
 ├── package.json
 ├── package-lock.json
-└── playwright.config.js
+├── README.md
+└── .gitignore
 ```
 
-## Installation
+## 5. Prerequisites
+
+Before running the project, install:
+
+- Node.js (LTS version recommended)
+- Visual Studio Code
+- Git
+- Playwright dependencies and browsers
+
+Verify Node.js and npm installation:
+
+```powershell
+node -v
+npm -v
+```
+
+## 6. Project Setup
 
 Clone the repository:
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+```powershell
+git clone https://github.com/SomnathSawant/Playwright_Automation_Framework.git
 ```
 
-Navigate to the project:
+Navigate to the project directory:
 
-```bash
-cd Playwright_Automation
+```powershell
+cd Playwright_Automation_Framework
 ```
 
-Install dependencies:
+Install project dependencies:
 
-```bash
+```powershell
 npm install
 ```
 
 Install Playwright browsers:
 
-```bash
+```powershell
 npx playwright install
 ```
 
-## Environment Variables
+## 7. Environment Variable Configuration
 
-The framework uses environment variables for valid login and checkout credentials.
+The framework uses environment variables to securely manage login credentials instead of hardcoding them in test files.
 
-Configure:
+Open the VS Code terminal using PowerShell.
 
-- TEST_EMAIL
-- TEST_PASSWORD
+Set the registered Automation Exercise email and password:
 
-Do not hardcode credentials in source files or commit them to GitHub.
+```powershell
+$env:TEST_EMAIL="your_registered_email@example.com"
+$env:TEST_PASSWORD="your_password"
+```
 
-## Execute Tests
+Replace the example values with your valid test account credentials.
 
-Run UI tests:
+### Verify Environment Variables
 
-```bash
+Run:
+
+```powershell
+Write-Output "Email loaded: $([bool]$env:TEST_EMAIL)"
+Write-Output "Password loaded: $([bool]$env:TEST_PASSWORD)"
+```
+
+Expected output:
+
+```text
+Email loaded: True
+Password loaded: True
+```
+
+**Important:** Environment variables set using `$env:` are available only in the current PowerShell session. If you open a new terminal, configure them again.
+
+Never commit actual credentials or passwords to GitHub.
+
+## 8. Test Execution Commands
+
+Run the following commands from the project root directory.
+
+### Run all tests
+
+```powershell
+npx playwright test
+```
+
+### Run UI tests
+
+```powershell
 npm run test:ui
 ```
 
-Run API tests:
+### Run API tests
 
-```bash
+```powershell
 npm run test:api
 ```
 
-Run all portfolio tests:
+### Run all tests on Chromium
 
-```bash
-npm run test:all
+```powershell
+npx playwright test --project chromium
 ```
 
-Run Chromium:
+### Run all tests in headed mode
 
-```bash
-npm run test:chromium
+```powershell
+npx playwright test --project chromium --headed
 ```
 
-Run Firefox:
+### Run tests with a single worker
 
-```bash
-npm run test:firefox
+```powershell
+npx playwright test --project chromium --workers=1
 ```
 
-Run WebKit:
+### Run a specific test file
 
-```bash
-npm run test:webkit
+```powershell
+npx playwright test tests/project/login.spec.js --project chromium
 ```
 
-View HTML report:
+### Run tests with list reporter
 
-```bash
-npm run report
+```powershell
+npx playwright test --project chromium --reporter=list
 ```
 
-## Reporting
+## 9. HTML Test Reporting
 
-Playwright HTML reports provide test execution results, including passed, failed and skipped tests.
+Playwright generates an HTML report after test execution.
 
-Traces are configured to be collected on the first retry for debugging.
+To open the latest report:
 
-## Continuous Integration
+```powershell
+npx playwright show-report
+```
 
-GitHub Actions is configured to:
+The report provides information about:
 
-- Install dependencies
-- Install Playwright browsers
-- Execute UI and API test suites
-- Upload Playwright HTML reports as workflow artifacts
+- Total tests executed.
+- Passed and failed test cases.
+- Execution duration.
+- Error details.
+- Test execution status.
 
-## Author
+## 10. Cross-Browser Testing
 
-Somnath Sawant
+The framework is configured to support:
+
+- Chromium
+- Firefox
+- WebKit
+
+Run tests on individual browsers:
+
+```powershell
+npx playwright test --project chromium
+npx playwright test --project firefox
+npx playwright test --project webkit
+```
+
+## 11. Continuous Integration – GitHub Actions
+
+GitHub Actions is integrated into this project to automate test execution.
+
+The workflow is configured in:
+
+```text
+.github/workflows/playwright.yml
+```
+
+The CI workflow performs the following steps:
+
+1. Checks out the GitHub repository.
+2. Sets up Node.js.
+3. Installs project dependencies.
+4. Installs the Chromium browser.
+5. Executes UI and API tests on Chromium.
+6. Uploads the Playwright HTML report as a GitHub Actions artifact.
+
+### GitHub Secrets Configuration
+
+The workflow uses GitHub repository secrets to access test credentials.
+
+Configure the following secrets:
+
+- `TEST_EMAIL`
+- `TEST_PASSWORD`
+
+Navigate to:
+
+**GitHub Repository → Settings → Secrets and variables → Actions → New repository secret**
+
+Add the corresponding credential values.
+
+The workflow runs automatically when code is pushed to the configured branches or when a pull request is created.
+
+## 12. Test Coverage
+
+The project includes 44 test cases:
+
+| Testing Area | Coverage |
+|---|---|
+| Login and Registration | UI |
+| Products and Search | UI |
+| Product Details | UI |
+| Shopping Cart | UI |
+| Checkout and Payment | UI |
+| Contact Us | UI |
+| Subscription | UI |
+| Product APIs | API |
+| Brand APIs | API |
+| Login APIs | API |
+
+**Execution result:** All 44 test cases passed in the local Chromium execution.
+
+## 13. Key Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Developing an automation framework using Playwright and JavaScript.
+- Implementing Page Object Model architecture.
+- Creating reusable fixtures and test methods.
+- Working with Playwright locators and assertions.
+- Automating UI and API test scenarios.
+- Managing test credentials through environment variables.
+- Executing tests across different browsers.
+- Debugging test failures.
+- Generating and analysing HTML reports.
+- Integrating automation tests with GitHub Actions.
+
+## 14. GitHub Repository
+
+Project Source Code:
+
+https://github.com/SomnathSawant/Playwright_Automation_Framework
+
+---
+
+**Project:** E-commerce End-to-End Automation Framework
+
+**Automation Tool:** Playwright
+
+**Programming Language:** JavaScript
+
+**Testing Types:** UI Automation and API Testing
+
+**CI Tool:** GitHub Actions
