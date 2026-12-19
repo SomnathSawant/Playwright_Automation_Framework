@@ -316,3 +316,12 @@ https://github.com/SomnathSawant/Playwright_Automation_Framework
 **Testing Types:** UI Automation and API Testing
 
 **CI Tool:** GitHub Actions
+
+## 15. Author
+
+**Somnath Sawant**
+
+Playwright Automation Tester | JavaScript | UI & API Testing
+
+GitHub: https://github.com/SomnathSawant
+
